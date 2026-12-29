@@ -356,9 +356,7 @@ The project explores how structured data synchronization, relational database en
 
 ---
 
-## By
-
 **Mahek Khan**
 
-[GitHub Repository](https://github.com/MahekKhan14/LedgerLine-2.0)
+
 

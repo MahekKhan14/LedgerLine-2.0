@@ -1,0 +1,24 @@
+{
+  "name": "ledgerline",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Billing, invoicing and resource management in one place, with task alerts over Teams and email.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "db:setup": "npm run db:setup --prefix server",
+    "migrate": "npm run migrate --prefix server",
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "backup": "npm run backup --prefix server",
+    "drill": "npm run drill --prefix server",
+    "test": "npm test --prefix server",
+    "test:ui": "npm test --prefix server -- --ui"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

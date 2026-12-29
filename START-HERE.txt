@@ -1,0 +1,14 @@
+LEDGERLINE 2.0  -  start here
+
+You need: Node 22.12+ and MySQL 8+.
+
+1. Create the database:     mysql -u root -p < server/scripts/mysql-setup.sql     (edit the password inside first)
+2. Configure:               copy server/.env.example to server/.env and fill in DB_PASSWORD, JWT_SECRET, DATA_KEY.
+                            For a try-out also set DEMO_MODE=true.
+3. Install and build:       npm run install:all
+                            npm run build
+4. Run:                     npm start       then open http://localhost:4000
+5. Check it works:          npm test        (uses a separate <DB_NAME>_test database)
+
+server/.env holds secrets. It is not part of this folder on purpose. Never put it in a zip, a chat or a repository.
+Read README.md for going live, backups, and what was and was not verified.

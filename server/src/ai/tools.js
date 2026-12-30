@@ -73,7 +73,7 @@ const refused = (error) => ({ error });
 const writeDefs = [
   {
     name: 'set_task_status', description: 'Propose marking a task blocked (with a reason) or open again.',
-    schema: z.object({ task_id: z.number().int().positive(), status: z.enum(['open', 'blocked']), blocker_reason: z.enum(BLOCKERS).optional() }),
+    schema: z.object({ task_id: z.number().int().min(1), status: z.enum(['open', 'blocked']), blocker_reason: z.enum(BLOCKERS).optional() }),
     async describe({ task_id, status, blocker_reason }, { user }) {
       const t = await mayActOn(user, task_id);
       if (!t) return refused('That task was not found.');
@@ -88,7 +88,7 @@ const writeDefs = [
   },
   {
     name: 'snooze_task', description: 'Propose giving a task 1 to 14 more days before reminders resume.',
-    schema: z.object({ task_id: z.number().int().positive(), days: z.number().int().min(1).max(14) }),
+    schema: z.object({ task_id: z.number().int().min(1), days: z.number().int().min(1).max(14) }),
     async describe({ task_id, days }, { user }) {
       const t = await mayActOn(user, task_id);
       if (!t) return refused('That task was not found.');
@@ -102,7 +102,7 @@ const writeDefs = [
   },
   {
     name: 'record_payment_promise', description: 'Propose logging that a client promised to pay an invoice on a date. This does not record a payment.',
-    schema: z.object({ invoice_id: z.number().int().positive(), promised_on: z.string().describe('YYYY-MM-DD'), promised_by: z.string().min(1).max(80), note: z.string().max(200).optional() }),
+    schema: z.object({ invoice_id: z.number().int().min(1), promised_on: z.string().describe('YYYY-MM-DD'), promised_by: z.string().min(1).max(80), note: z.string().max(200).optional() }),
     async describe(args, { user }) {
       const r = await checkPromise(user, args.invoice_id, args);
       return r.error ? refused(r.error) : { summary: `Log a promise on ${r.invoice.invoice_no}: ${args.promised_by.trim()} will pay by ${args.promised_on}` };

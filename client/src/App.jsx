@@ -13,6 +13,8 @@ import { People, Settings, Activity } from './pages/Admin.jsx';
 import { Terms, Privacy } from './pages/Legal.jsx';
 import { Projects, Hours, Review, Followups, Reports } from './pages/Delivery.jsx';
 import Sync from './pages/Sync.jsx';
+import Assistant from './pages/Assistant.jsx';
+import Knowledge from './pages/Knowledge.jsx';
 import { TwoFactorSetup, TwoFactorPanel } from './pages/TwoFactor.jsx';
 
 const Mark = () => (
@@ -225,7 +227,7 @@ function Layout({ user, config, pub, onSignOut, onUser }) {
   const [tm, setTm] = useState(false);
   useEffect(() => { setMenu(false); }, [loc.pathname]);
   const groups = [
-    [null, [lead && ['/', 'overview', 'Overview'], ['/queue', 'queue', 'My queue'], lead && ['/team', 'team', 'Team'], ['/invoices', 'invoices', lead ? 'Invoices' : 'My invoices'], lead && ['/clients', 'clients', 'Clients'], lead && ['/billing', 'billing', 'Billing'], lead && ['/resources', 'resources', 'Resources'], lead && ['/leakage', 'radar', 'Leakage check'], lead && ['/remind', 'remind', 'Send reminders'], lead && ['/alerts', 'alerts', 'Alerts'], lead && ['/import', 'import', 'Import data'], lead && ['/ask', 'ask', 'Ask your data']]],
+    [null, [lead && ['/', 'overview', 'Overview'], ['/queue', 'queue', 'My queue'], lead && ['/team', 'team', 'Team'], ['/invoices', 'invoices', lead ? 'Invoices' : 'My invoices'], lead && ['/clients', 'clients', 'Clients'], lead && ['/billing', 'billing', 'Billing'], lead && ['/resources', 'resources', 'Resources'], lead && ['/leakage', 'radar', 'Leakage check'], lead && ['/remind', 'remind', 'Send reminders'], lead && ['/alerts', 'alerts', 'Alerts'], lead && ['/import', 'import', 'Import data'], lead && ['/ask', 'ask', 'Ask your data'], ['/assistant', 'ask', 'Assistant'], lead && ['/knowledge', 'log', 'Knowledge']]],
     lead && ['Delivery and hours', [['/projects', 'projects', 'Projects'], ['/hours', 'hours', 'Hours and capacity'], ['/review', 'review', 'Billing review'], ['/followups', 'followups', 'Follow-ups and blockers'], ['/reports', 'reports', 'Management report']]],
     admin && ['Administration', [['/people', 'people', 'People and access'], ['/sync', 'sync', 'Data sync'], ['/settings', 'settings', 'Settings'], ['/activity', 'log', 'Activity log']]],
   ].filter(Boolean);
@@ -266,9 +268,10 @@ function Layout({ user, config, pub, onSignOut, onUser }) {
           <Route path="/" element={lead ? <Overview /> : <Navigate to="/queue" replace />} />
           <Route path="/queue" element={<Queue />} />
           <Route path="/invoices" element={<Invoices />} />
+          <Route path="/assistant" element={<Assistant />} />
           {lead && <>
             <Route path="/team" element={<Team />} /><Route path="/clients" element={<Clients />} /><Route path="/remind" element={<Remind />} /><Route path="/import" element={<Import />} />
-            <Route path="/billing" element={<Billing />} /><Route path="/resources" element={<Resources />} /><Route path="/leakage" element={<Leakage />} /><Route path="/alerts" element={<Alerts />} /><Route path="/ask" element={<Ask />} />
+            <Route path="/billing" element={<Billing />} /><Route path="/resources" element={<Resources />} /><Route path="/leakage" element={<Leakage />} /><Route path="/alerts" element={<Alerts />} /><Route path="/knowledge" element={<Knowledge />} /><Route path="/ask" element={<Ask />} />
             <Route path="/projects" element={<Projects />} /><Route path="/hours" element={<Hours />} /><Route path="/review" element={<Review />} /><Route path="/followups" element={<Followups />} /><Route path="/reports" element={<Reports />} />
           </>}
           {admin && <><Route path="/people" element={<People />} /><Route path="/sync" element={<Sync />} /><Route path="/settings" element={<Settings />} /><Route path="/activity" element={<Activity />} /></>}

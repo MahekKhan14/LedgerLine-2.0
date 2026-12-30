@@ -9,7 +9,7 @@ export const SECURE_COOKIES = IS_PROD || BASE_URL.startsWith('https://');
 // India Standard Time by default. Business dates (due, overdue, "today") follow this offset, not UTC.
 export const UTC_OFFSET_MINUTES = Number.isFinite(Number(env.APP_UTC_OFFSET_MINUTES)) && env.APP_UTC_OFFSET_MINUTES !== '' && env.APP_UTC_OFFSET_MINUTES !== undefined ? Number(env.APP_UTC_OFFSET_MINUTES) : 330;
 // Bump this when Terms or Privacy change in a way people must accept again.
-export const LEGAL_VERSION = '2026-10-27';
+export const LEGAL_VERSION = '2026-12-30';
 export const SESSION_HOURS = 8;
 export const APP_VERSION = '2.0.0';
 

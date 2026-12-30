@@ -92,7 +92,7 @@ function termsContent({ pub, company, who }) {
         </ul>
         <p>We may suspend an account while a suspected misuse is looked into.</p></>) },
       { id: 'messages', title: '4. Messages and AI help', body: (<>
-        <p>You are responsible for messages you send from Ledgerline. Read every draft before sending, including drafts written with AI. AI can be wrong, can misread a request, and should never be the only check on an amount, a date or a name.</p>
+        <p>You are responsible for messages you send from Ledgerline. Read every draft before sending, including drafts written with AI. AI can be wrong, can misread a request, and should never be the only check on an amount, a date or a name. Read each change the assistant proposes before you approve it: an approved change is made in your name.</p>
         <p>Each message is logged with who sent it, who received it and whether delivery worked. One-time reply links in a message can change one task, once, within seven days.</p></>) },
       { id: 'figures', title: '5. Invoices, tax and figures', body: (<>
         <p>Totals, forecasts, readiness scores and client grades are calculated from the records in Ledgerline. They are decision support. Check important amounts against your accounting system before acting on them.</p>
@@ -122,7 +122,7 @@ function privacyContent({ pub, company, who }) {
     summary: [
       'We keep the work data Ledgerline needs: people, clients, billing, invoices, payments, tasks and messages.',
       'Passwords are stored only as one-way hashes. The only cookie keeps you signed in; there is no advertising or tracking.',
-      'If AI is switched on, a small set of facts is sent to Google’s Gemini to write drafts. Your database rows are never sent when you ask a question.',
+      'If AI is switched on, the facts needed for each request are sent to Google’s Gemini. The assistant sends records you are allowed to see, and the documents added to Knowledge.',
       'You can ask to see or correct your details. Billing and audit records have to be kept for a set period.',
     ],
     sections: [
@@ -155,8 +155,10 @@ function privacyContent({ pub, company, who }) {
           <li><strong>Message drafts and the weekly summary:</strong> the task title, client name, amount, days overdue, and the first names or full names of the people involved, or summary figures.</li>
           <li><strong>Typing a reminder request:</strong> your sentence and the list of employee names, so it can pick filters.</li>
           <li><strong>Ask your data:</strong> your question and the layout of the tables only. The query then runs on our server, on a restricted copy that leaves out emails, password data, message text and access tokens. The result rows are not sent to Gemini.</li>
+          <li><strong>Knowledge documents:</strong> the text of each document added is sent to Gemini to be indexed. When you ask about them, your question and the closest passages are sent.</li>
+          <li><strong>Assistant:</strong> your messages, and the results of the look-ups it makes to answer them, such as task titles, client names, invoice numbers, amounts and staff names. It only looks up what your role may see, and it cannot change anything until you approve the change.</li>
         </ul>
-        <p>Each request and reply is logged for 90 days. Switch AI off by removing the key; Ledgerline then uses fixed templates and saved questions. Send real company data to an external AI service only with your organisation’s approval.</p></>) },
+        <p>Requests you type and the replies are logged for 90 days. Assistant conversations are kept for up to 30 days after their last use, and you can delete them yourself. Switch AI off by removing the key; Ledgerline then uses fixed templates and saved questions. Send real company data to an external AI service only with your organisation’s approval.</p></>) },
       { id: 'security', title: '7. How it is protected', body: (<>
         <ul>
           <li>Passwords are hashed with a slow, salted method; nobody can read them, including administrators.</li>

@@ -13,6 +13,7 @@ import { authRouter } from './auth.js';
 import { api } from './routes.js';
 import { reply } from './reply.js';
 import { runEscalation } from './services/escalation.js';
+import { purgeThreads } from './ai/threads.js';
 import { runDueFeeds, retryDue } from './sync/engine.js';
 import { retryOutbox } from './sync/writeback.js';
 
@@ -46,7 +47,8 @@ app.get('/healthz', async (req, res) => {
 // There is deliberately no CORS: the app and the API share one origin (the dev server proxies /api).
 const small = express.json({ limit: '300kb' });
 // Data sync uploads are larger, and are read after sign in by their own route.
-app.use((req, res, next) => (req.path.startsWith('/api/sync/upload/') ? next() : small(req, res, next)));
+// Knowledge documents are larger too, and are read after sign in by their own route.
+app.use((req, res, next) => (req.path.startsWith('/api/sync/upload/') || (req.method === 'POST' && req.path === '/api/knowledge') ? next() : small(req, res, next)));
 app.use('/api/auth', authRouter);
 // Answers contain invoices, amounts and people. No browser or proxy should keep a copy.
 app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
@@ -80,6 +82,7 @@ cron.schedule('17 3 * * *', async () => {
     await run("DELETE FROM reply_tokens WHERE expires_at < DATE_SUB(utcnow(), INTERVAL 1 DAY) OR used_at < DATE_SUB(utcnow(), INTERVAL 30 DAY)");
     await run("DELETE FROM password_resets WHERE expires_at < DATE_SUB(utcnow(), INTERVAL 1 DAY)");
     await run("DELETE FROM ai_logs WHERE created_at < DATE_SUB(utcnow(), INTERVAL 90 DAY)");
+    await purgeThreads();
   } catch (e) { log('error', 'housekeeping failed', { error: e.message }); }
 });
 

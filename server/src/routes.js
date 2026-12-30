@@ -22,6 +22,7 @@ import { sendInvoice, pdfName } from './services/delivery.js';
 import { invoicePdf } from './services/pdf.js';
 import { hashPasswordSync, temporaryPassword } from './services/passwords.js';
 import { dataApi } from './routes-data.js';
+import { assistantApi } from './routes-assistant.js';
 
 export const api = express.Router();
 const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -607,3 +608,4 @@ api.post('/ask', lead, (req, res, next) => (req.body?.example ? next() : aiLimit
 }));
 api.get('/ai/digest', lead, aiLimiter, h(async (req, res) => { await audit(req, 'ai_digest', 'system'); res.json(await weeklyDigest(await dashboard())); }));
 api.use(dataApi);
+api.use(assistantApi);

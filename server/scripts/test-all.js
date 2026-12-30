@@ -25,7 +25,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const testEnv = () => {
   const e = { ...env0 };
-  for (const k of ['GEMINI_API_KEY', 'GEMINI_MODEL', 'TEAMS_WEBHOOK_URL', 'SMTP_HOST', 'APP_FAKE_NOW', 'NODE_ENV', 'ADMIN_EMAIL']) delete e[k];
+  for (const k of ['GEMINI_API_KEY', 'GEMINI_MODEL', 'TEAMS_WEBHOOK_URL', 'SMTP_HOST', 'APP_FAKE_NOW', 'NODE_ENV', 'ADMIN_EMAIL', 'GEMINI_BASE_URL', 'GEMINI_EMBEDDING_MODEL', 'RAG_MIN_SCORE', 'LANGSMITH_TRACING', 'LANGCHAIN_TRACING_V2']) delete e[k];
   Object.assign(e, {
     DEMO_MODE: 'true', DB_NAME: dbName, DB_HOST: db.host, DB_PORT: String(db.port), DB_USER: appUser.user, DB_PASSWORD: appUser.password,
     JWT_SECRET: rand(), DATA_KEY: rand(), DEMO_PASSWORD: `Demo-${rand(9)}-2026!`, PORT: String(PORT), BASE_URL: `http://localhost:${PORT}`, BASE: `http://localhost:${PORT}`,
@@ -71,6 +71,7 @@ for (const name of ['smoke', 'data', 'features'].filter((n) => !only || only.inc
   results.push([name, await suite(name, (env) => runCmd('node', [`tests/${name === 'smoke' ? 'smoke' : name}.mjs`], { cwd: root, env }))]);
 }
 if (!only || only.includes('secure')) results.push(['secure', await suite('secure', (env) => runCmd('node', ['tests/secure.mjs'], { cwd: root, env }), { noServer: true })]);
+if (!only || only.includes('assistant')) results.push(['assistant', await suite('assistant', (env) => runCmd('node', ['tests/assistant.mjs'], { cwd: root, env }), { noServer: true })]);
 if (args.has('--ui')) results.push(['ui', await suite('ui', (env) => runCmd('npx', ['vitest', 'run'], { cwd: path.join(root, '..', 'client'), env: { ...env, DEBUG_PRINT_LIMIT: '0' } }))]);
 console.log('\n--- summary');
 for (const [n, c] of results) console.log(`${c === 0 ? 'PASS' : 'FAIL'}  ${n}`);

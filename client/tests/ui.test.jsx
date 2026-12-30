@@ -127,3 +127,22 @@ describe('employee', () => {
     cleanup();
   });
 });
+
+describe('assistant and knowledge', () => {
+  it('lets finance add the sample documents and search them without a Gemini key', async () => {
+    await signInAs('admin');
+    mount('/knowledge');
+    await text(/Policies and process documents/);
+    fireEvent.click(await screen.findByRole('button', { name: /Add sample documents/i }));
+    await text(/Sample: payment follow-up policy/);
+    fireEvent.change(screen.getByLabelText(/Question about the documents/i), { target: { value: 'payment follow-up reminder policy' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Ask$/ }));
+    await text(/closest passages by keyword/i);
+  });
+  it('tells an employee plainly that the assistant needs a key', async () => {
+    await signInAs('employee');
+    mount('/assistant');
+    await text(/needs a Gemini key on the server/i);
+    expect(screen.queryByRole('link', { name: /Knowledge/ })).toBeNull();
+  });
+});

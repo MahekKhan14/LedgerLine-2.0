@@ -17,7 +17,7 @@ export const toolsAvailable = () => ['mysqldump', 'mysql'].every((t) => spawnSyn
 export async function backupTo(dir, name = DB.name) {
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `ledgerline-${stamp()}.sql.gz`);
-  const dump = spawn('mysqldump', [...baseArgs(), '--single-transaction', '--routines', '--no-tablespaces', '--set-gtid-purged=OFF', '--default-character-set=utf8mb4', name], { env: env() });
+  const dump = spawn('mysqldump', [...baseArgs(), '--single-transaction', '--hex-blob', '--routines', '--no-tablespaces', '--set-gtid-purged=OFF', '--default-character-set=utf8mb4', name], { env: env() });
   let err = '';
   dump.stderr.on('data', (c) => { err += c; });
   const done = new Promise((res, rej) => { dump.on('error', rej); dump.on('close', (code) => (code === 0 ? res() : rej(new Error(`mysqldump failed (${code}): ${err.trim().slice(0, 300)}`)))); });

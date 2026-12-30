@@ -57,4 +57,4 @@ export const DB = {
 };
 if (!env.DB_PASSWORD && IS_PROD) fatal('set DB_PASSWORD (and the other DB_* settings) in server/.env so Ledgerline can reach MySQL.');
 
-export const GEMINI_MODEL_DEFAULT = 'gemini-2.5-flash';
+export const GEMINI_MODEL_DEFAULT = 'gemini-3.8-flash';

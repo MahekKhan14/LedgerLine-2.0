@@ -17,11 +17,11 @@ import { audit } from './services/audit.js';
 import { moneyFor, paymentsFor, recordPayment, voidPayment, METHODS } from './services/payments.js';
 import { invoiceDocument, auditPack, STATES } from './services/documents.js';
 import { invoiceDetail } from './services/invoiceDetail.js';
+import { addPromise } from './services/promises.js';
 import { sendInvoice, pdfName } from './services/delivery.js';
 import { invoicePdf } from './services/pdf.js';
 import { hashPasswordSync, temporaryPassword } from './services/passwords.js';
 import { dataApi } from './routes-data.js';
-import { nowMs as clockMs } from './clock.js';
 
 export const api = express.Router();
 const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -366,25 +366,17 @@ api.post('/invoices/generate', lead, h(async (req, res) => {
   res.json(r);
 }));
 api.post('/invoices/:id/promises', h(async (req, res) => {
-  const inv = await get('SELECT id, owner_id, status FROM invoices WHERE id = ?', [req.params.id]);
-  if (!inv || (!isLead(req.user) && inv.owner_id !== req.user.id)) return noOne(res);
-  const { promised_on, promised_by, note } = req.body || {};
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(promised_on)) || Number.isNaN(Date.parse(promised_on))) return bad(res, 400, 'Pick the date the client promised to pay.');
-  if (promised_on > nowStr(new Date(clockMs() + 120 * 864e5)).slice(0, 10)) return bad(res, 400, 'That date is too far ahead.');
-  if (!String(promised_by || '').trim()) return bad(res, 400, 'Say who at the client made the promise.');
-  if (inv.status === 'paid') return bad(res, 409, 'This invoice is already paid.');
-  await run(
-    'INSERT INTO promises (invoice_id, promised_on, promised_by, note, created_by) VALUES (?,?,?,?,?)',
-    [inv.id, promised_on, text(promised_by, 80), text(note, 200) || null, req.user.id]
-  );
+  const { promised_on, promised_by } = req.body || {};
+  const r = await addPromise(req.user, req.params.id, req.body || {});
+  if (r.error) return r.code === 404 ? noOne(res) : bad(res, r.code, r.error);
   await audit(
     req,
     'promise_logged',
     'invoice',
-    inv.id,
+    r.invoice.id,
     `${text(promised_by, 80)} by ${promised_on}`
   );
-  res.json(await invoiceDetail(inv.id));
+  res.json(await invoiceDetail(r.invoice.id));
 }));
 api.post('/invoices/:id/payments', lead, h(async (req, res) => {
   const b = req.body || {};

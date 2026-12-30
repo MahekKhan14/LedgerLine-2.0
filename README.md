@@ -67,6 +67,14 @@ The platform also integrates Google's Gemini API for AI-assisted insights and na
 - Restricted SQL execution using an isolated in-memory SQLite environment.
 - AI connection verification through application settings.
 
+### Assistant and Knowledge
+
+- Document library (text, Markdown, CSV, PDF) with chunking, Gemini embeddings and vector search, filtered by role.
+- Grounded answers with source citations, built with LangChain prompt templates and chains.
+- A LangGraph agent with role-checked tools. Every change waits for on-screen approval, and saved state survives restarts.
+- Guardrails on input and output: blocked requests, hidden secrets and identity numbers, checked citations and rupee amounts.
+- Setup, limits and a walkthrough: [docs/AI-GUIDE.md](docs/AI-GUIDE.md).
+
 ### Authentication & Application Security
 
 - JWT-based authentication and session management.
@@ -98,7 +106,7 @@ The platform also integrates Google's Gemini API for AI-assisted insights and na
 | Backend | Node.js, Express.js |
 | Database | MySQL 8, SQL |
 | API Development | REST APIs |
-| AI / LLM | Google Gemini API |
+| AI / LLM | Google Gemini API, LangChain, LangGraph |
 | Authentication | JWT, TOTP, Role-Based Access Control |
 | Data Integration | Sync Engine, Adapters, Mapping, Reconciliation |
 | Communication | Nodemailer, Microsoft Teams Webhooks |
@@ -314,6 +322,7 @@ LedgerLine-2.0/
 │   │   └── test-all.js
 │   │
 │   ├── src/
+│   │   ├── ai/
 │   │   ├── migrations/
 │   │   ├── services/
 │   │   ├── sync/
@@ -327,7 +336,8 @@ LedgerLine-2.0/
 │       ├── smoke.mjs
 │       ├── data.mjs
 │       ├── features.mjs
-│       └── secure.mjs
+│       ├── secure.mjs
+│       └── assistant.mjs
 │
 ├── package.json
 └── README.md

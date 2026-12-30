@@ -32,7 +32,7 @@ const expand = (sql) => (sql.includes('today()') || sql.includes('utcnow()') ? s
 // ---------- connection pool ----------
 const STRICT_MODE = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 export const pool = mysql.createPool({
-  host: DB.host, port: DB.port, user: DB.user, password: DB.password, database: DB.name,
+  host: DB.host, port: DB.port, user: DB.user, password: DB.password, allowPublicKeyRetrieval: ['127.0.0.1', 'localhost', '::1'].includes(DB.host), database: DB.name,
   waitForConnections: true, connectionLimit: DB.pool, queueLimit: 0,
   dateStrings: true, decimalNumbers: true, charset: 'utf8mb4', timezone: 'Z', enableKeepAlive: true,
   ...(DB.ssl ? { ssl: { rejectUnauthorized: DB.sslRejectUnauthorized } } : {}),

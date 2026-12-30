@@ -10,7 +10,7 @@ import { backupTo, restoreFrom, toolsAvailable } from '../src/backup.js';
 
 if (!toolsAvailable()) { console.error('mysqldump and mysql must be installed and on the PATH.'); process.exit(1); }
 const scratch = `${DB.name}_drill_${Date.now().toString(36)}`;
-const admin = await mysql.createConnection({ host: DB.host, port: DB.port, user: DB.user, password: DB.password, decimalNumbers: true });
+const admin = await mysql.createConnection({ host: DB.host, port: DB.port, user: DB.user, password: DB.password, allowPublicKeyRetrieval: ['127.0.0.1', 'localhost', '::1'].includes(DB.host), decimalNumbers: true });
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'll-drill-'));
 let code = 0;
 try {
